@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #090909;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(199,255,0,0.06), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(199,255,0,0.05), transparent 35%);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #090909;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C7FF00;
+}
+
+:focus-visible {
+  outline: 2px solid #C7FF00;
+  outline-offset: 3px;
+}
+
+@layer components {
+  /* Glass card */
+  .glass {
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/10;
+  }
+
+  /* Signature: gauge-readout — used for every metric/number on the site,
+     evoking an equipment LCD display with tick-mark scale underneath */
+  .readout {
+    @apply font-mono text-accent tracking-tight;
+    text-shadow: 0 0 18px rgba(199,255,0,0.55);
+  }
+
+  .readout-ticks {
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(199,255,0,0.55) 0px,
+      rgba(199,255,0,0.55) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+    height: 4px;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.3em] text-accent/80 flex items-center gap-2;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply w-6 h-px bg-accent/80;
+  }
+
+  .section-heading {
+    @apply font-display uppercase leading-[0.9] tracking-tight text-4xl sm:text-5xl lg:text-6xl;
+  }
+
+  .btn-pill {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill px-7 py-3.5 font-body font-medium text-sm transition-all duration-300;
+  }
+
+  .btn-accent {
+    @apply btn-pill bg-accent text-black hover:shadow-glowSm hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply btn-pill border border-white/20 text-white hover:border-accent hover:text-accent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
