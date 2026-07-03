@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Big_Shoulders_Display, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const display = Big_Shoulders_Display({
+const display = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["600", "700", "800", "900"],
+  weight: ["700"],
   variable: "--font-display",
   display: "swap",
 });
@@ -61,7 +61,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html
+      lang="en"
+      className={`${display.variable} ${body.variable} ${mono.variable}`}
+    >
       <body className="bg-base text-white font-body antialiased selection:bg-accent selection:text-black">
         {children}
       </body>
